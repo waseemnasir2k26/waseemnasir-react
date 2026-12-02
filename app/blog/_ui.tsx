@@ -86,7 +86,7 @@ function ScopeStyle() {
         background:${C.accent}; transform:scaleX(0); transform-origin:left; transition:transform .16s ease; }
       .bp-link:hover::after { transform:scaleX(1); }
       .bp-nav-hi { transition: background .16s, color .16s; }
-      .bp-nav-hi:hover { background: ${C.accent} !important; color: #fff !important; }
+      @media (hover:hover) { .bp-nav-hi:hover { background: ${C.accent} !important; color: #fff !important; } }
       .bp-cta:active { transform: scale(0.97); }
       .bp-cta-outline:active { transform: scale(0.97); }
       @media (hover:hover) and (pointer:fine){
@@ -154,7 +154,7 @@ function Nav() {
             href="/claude-code-course"
             className="bp-nav-hi inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold"
             style={{
-              color: C.accent,
+              color: C.pillInk,
               background: C.accentTint,
               border: `1px solid ${C.accent}`,
               fontSize: "0.85rem",

@@ -640,7 +640,7 @@ function Nav({
                 href={href}
                 className="bp-nav-hi inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold"
                 style={{
-                  color: C.accent,
+                  color: C.pillInk,
                   background: C.accentTint,
                   border: `1px solid ${C.accent}`,
                   fontSize: "0.85rem",
@@ -720,7 +720,7 @@ function Nav({
                   className="flex items-center gap-2 font-medium"
                   style={
                     hi
-                      ? { color: C.accent, fontSize: "1rem", minHeight: 48, fontWeight: 700 }
+                      ? { color: C.pillInk, fontSize: "1rem", minHeight: 48, fontWeight: 700 }
                       : { color: C.ink, fontSize: "1rem", minHeight: 48 }
                   }
                 >
@@ -731,7 +731,7 @@ function Nav({
                       className="font-mono rounded-full"
                       style={{
                         background: C.accentTint,
-                        color: C.accent,
+                        color: C.pillInk,
                         fontSize: "0.62rem",
                         letterSpacing: "0.1em",
                         padding: "2px 8px",
