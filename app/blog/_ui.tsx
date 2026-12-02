@@ -85,6 +85,8 @@ function ScopeStyle() {
       .bp-link::after { content:""; position:absolute; left:0; bottom:-3px; height:1px; width:100%;
         background:${C.accent}; transform:scaleX(0); transform-origin:left; transition:transform .16s ease; }
       .bp-link:hover::after { transform:scaleX(1); }
+      .bp-nav-hi { transition: background .16s, color .16s; }
+      .bp-nav-hi:hover { background: ${C.accent} !important; color: #fff !important; }
       .bp-cta:active { transform: scale(0.97); }
       .bp-cta-outline:active { transform: scale(0.97); }
       @media (hover:hover) and (pointer:fine){
@@ -147,7 +149,21 @@ function Nav() {
             FOUNDER · SKYNETLABS
           </span>
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-8" aria-label="Primary">
+          <Link
+            href="/claude-code-course"
+            className="bp-nav-hi inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold"
+            style={{
+              color: C.accent,
+              background: C.accentTint,
+              border: `1px solid ${C.accent}`,
+              fontSize: "0.85rem",
+              padding: "0.35rem 0.85rem",
+            }}
+          >
+            <span aria-hidden>▶</span>
+            Claude Code Course
+          </Link>
           {(
             [
               ["/#how", "Work"],
@@ -159,7 +175,7 @@ function Nav() {
             <Link
               key={href}
               href={href}
-              className="bp-link font-medium"
+              className="bp-link hidden font-medium lg:inline"
               style={{ color: C.body, fontSize: "0.92rem" }}
             >
               {label}
@@ -170,7 +186,7 @@ function Nav() {
           <WhatsAppCta />
           <Link
             href={CTA}
-            className="bp-cta-outline inline-flex items-center justify-center rounded-full font-semibold transition-colors"
+            className="bp-cta-outline inline-flex whitespace-nowrap items-center justify-center rounded-full font-semibold transition-colors"
             style={{
               background: "transparent",
               color: C.accent,

@@ -234,6 +234,8 @@ export default function Blueprint({
         .bp-cta-outline:active { transform: scale(0.97); }
         @media (hover:hover) and (pointer:fine){
           .bp-cta-outline:hover { background: ${C.accentTint}; }
+          .bp-nav-hi { transition: background .16s, color .16s; }
+          .bp-nav-hi:hover { background: ${C.accent} !important; color: #fff !important; }
         }
         /* Trust cards: accent left-border + detail reveal on hover */
         @media (hover:hover) and (pointer:fine){
@@ -525,7 +527,9 @@ function AnnouncementBar({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-const NAV_LINKS: [string, string][] = [
+// Third flag = highlighted pill (the free course, Waseem 2026-12-02).
+const NAV_LINKS: [string, string, boolean?][] = [
+  ["/claude-code-course", "Claude Code Course", true],
   ["#how", "Work"],
   ["#proof", "Proof"],
   ["/mentorship", "Mentorship"],
@@ -628,23 +632,41 @@ function Nav({
             FOUNDER · SKYNETLABS
           </span>
         </a>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {NAV_LINKS.map(([href, label]) => (
-            <a
-              key={href}
-              href={href}
-              className="bp-link font-medium"
-              style={{ color: C.body, fontSize: "0.92rem" }}
-            >
-              {label}
-            </a>
-          ))}
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Primary">
+          {NAV_LINKS.map(([href, label, hi]) =>
+            hi ? (
+              <a
+                key={href}
+                href={href}
+                className="bp-nav-hi inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold"
+                style={{
+                  color: C.accent,
+                  background: C.accentTint,
+                  border: `1px solid ${C.accent}`,
+                  fontSize: "0.85rem",
+                  padding: "0.35rem 0.85rem",
+                }}
+              >
+                <span aria-hidden>▶</span>
+                {label}
+              </a>
+            ) : (
+              <a
+                key={href}
+                href={href}
+                className="bp-link whitespace-nowrap font-medium"
+                style={{ color: C.body, fontSize: "0.92rem" }}
+              >
+                {label}
+              </a>
+            ),
+          )}
         </nav>
         <div className="flex items-center gap-2">
           <WhatsAppCta />
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-full"
+            className="xl:hidden inline-flex items-center justify-center rounded-full"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -668,7 +690,7 @@ function Nav({
           </button>
           <Link
             href={CTA}
-            className="bp-cta-outline inline-flex items-center justify-center rounded-full font-semibold transition-colors"
+            className="bp-cta-outline inline-flex whitespace-nowrap items-center justify-center rounded-full font-semibold transition-colors"
             style={{
               background: "transparent",
               color: C.accent,
@@ -686,19 +708,38 @@ function Nav({
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="md:hidden"
+          className="xl:hidden"
           style={{ background: C.canvas, borderTop: `1px solid ${C.hairline}` }}
         >
           <ul className="mx-auto max-w-[1200px] px-5 py-2 sm:px-6">
-            {NAV_LINKS.map(([href, label]) => (
+            {NAV_LINKS.map(([href, label, hi]) => (
               <li key={href}>
                 <a
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center font-medium"
-                  style={{ color: C.ink, fontSize: "1rem", minHeight: 48 }}
+                  className="flex items-center gap-2 font-medium"
+                  style={
+                    hi
+                      ? { color: C.accent, fontSize: "1rem", minHeight: 48, fontWeight: 700 }
+                      : { color: C.ink, fontSize: "1rem", minHeight: 48 }
+                  }
                 >
+                  {hi && <span aria-hidden>▶</span>}
                   {label}
+                  {hi && (
+                    <span
+                      className="font-mono rounded-full"
+                      style={{
+                        background: C.accentTint,
+                        color: C.accent,
+                        fontSize: "0.62rem",
+                        letterSpacing: "0.1em",
+                        padding: "2px 8px",
+                      }}
+                    >
+                      FREE
+                    </span>
+                  )}
                 </a>
               </li>
             ))}
