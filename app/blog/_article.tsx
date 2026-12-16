@@ -95,6 +95,43 @@ function renderBlock(b: Block, i: number) {
       return <H2 key={i}>{b.text}</H2>;
     case "quote":
       return <PullQuote key={i}>{b.text}</PullQuote>;
+    case "video":
+      return (
+        <figure key={i} className="mx-auto flex w-full max-w-[340px] flex-col gap-3">
+          <div
+            className="relative w-full overflow-hidden"
+            style={{
+              aspectRatio: "9 / 16",
+              borderRadius: 20,
+              border: `1px solid ${C.hairline}`,
+              boxShadow: SHADOW.md,
+              background: C.ink,
+            }}
+          >
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${b.id}`}
+              title={b.title}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="absolute inset-0 h-full w-full"
+              style={{ border: 0 }}
+            />
+          </div>
+          <figcaption style={{ color: C.mute, fontSize: "0.88rem", lineHeight: 1.55 }}>
+            {b.caption}{" "}
+            <a
+              href={`https://youtu.be/${b.id}`}
+              className="bp-link"
+              style={{ color: C.accent }}
+              rel="noopener"
+            >
+              Watch on YouTube
+            </a>
+          </figcaption>
+        </figure>
+      );
     case "list": {
       const Tag = b.ordered ? "ol" : "ul";
       return (

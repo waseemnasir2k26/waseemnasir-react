@@ -4,6 +4,7 @@ export type Block =
   | { t: "p"; text: string }
   | { t: "h2"; text: string }
   | { t: "quote"; text: string }
+  | { t: "video"; id: string; title: string; caption: string }
   | { t: "list"; items: string[]; ordered?: boolean }
   | { t: "links"; items: { href: string; label: string; note: string }[] };
 

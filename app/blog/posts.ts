@@ -137,6 +137,22 @@ export const POSTS: PostMeta[] = [
     ogAlt:
       "Waseem Nasir smiling in an olive jacket with headphones around his neck, cafe sign behind him",
   },
+  {
+    slug: "questions-before-buying-whatsapp-booking-assistant-clinic",
+    title: "Six Questions to Ask Before You Buy a WhatsApp Booking Assistant for Your Clinic",
+    date: "2026-12-16",
+    dateLabel: "December 16, 2026",
+    readingTime: "4 min read",
+    tag: "Clinics",
+    kind: "PLAYBOOK",
+    excerpt:
+      "Calendar access, the first reply, emergency routing, the 8 am summary, who does what, and setup time. Six questions to put to any vendor, built on a YouTube Short with an example clinic.",
+    description:
+      "Six questions a clinic owner should ask before buying a WhatsApp booking assistant: calendar access, first reply, emergency routing, the morning summary, roles and setup time.",
+    ogImage: "/img/v2/post-automate-first.jpg",
+    ogAlt:
+      "Waseem Nasir at a rooftop cafe table with a laptop and a tall glass of orange juice",
+  },
 ];
 
 export function getPost(slug: string): PostMeta | undefined {
