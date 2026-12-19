@@ -87,6 +87,25 @@ function faqLd(faq: Faq[]) {
   };
 }
 
+function videoLd(body: Block[]) {
+  return body.flatMap((b) =>
+    b.t === "video" && b.uploadDate
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: b.title,
+            description: b.description ?? b.caption,
+            thumbnailUrl: `https://i.ytimg.com/vi/${b.id}/hqdefault.jpg`,
+            uploadDate: b.uploadDate,
+            embedUrl: `https://www.youtube.com/embed/${b.id}`,
+            url: `https://youtu.be/${b.id}`,
+          },
+        ]
+      : [],
+  );
+}
+
 function renderBlock(b: Block, i: number) {
   switch (b.t) {
     case "lead":
@@ -213,6 +232,13 @@ export function ArticlePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(faq)) }}
         />
       )}
+      {videoLd(body).map((v) => (
+        <script
+          key={v.url}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(v) }}
+        />
+      ))}
       <BlogShell>
         <article className="mx-auto max-w-[760px] px-5 pt-14 sm:px-6 sm:pt-20">
           <div className="flex items-center gap-3">
