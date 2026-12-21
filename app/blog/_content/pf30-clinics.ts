@@ -43,6 +43,14 @@ export const body: Block[] = [
     "text": "The same five questions, all day"
   },
   {
+    "t": "video",
+    "id": "Iiw3qoOd_ao",
+    "title": "Same 5 Questions, 60 Times a Day. Patients on Hold",
+    "caption": "YouTube Short: Same 5 Questions, 60 Times a Day. Patients on Hold.",
+    "uploadDate": "2026-12-20T04:00:38-08:00",
+    "description": "This one shows the assistant taking five easy questions (price, hours, location, insurance, a free slot) on WhatsApp and the website, and passing everything else to the receptionist with a short note."
+  },
+  {
     "t": "p",
     "text": "This one shows the assistant taking five easy questions (price, hours, location, insurance, a free slot) on WhatsApp and the website, and passing everything else to the receptionist with a short note."
   },

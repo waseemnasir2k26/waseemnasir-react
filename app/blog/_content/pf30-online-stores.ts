@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The cart that was left"
   },
   {
+    "t": "video",
+    "id": "J4XmtrcK6Ks",
+    "title": "They Filled a Cart and Left. Your Store Sent Nothing",
+    "caption": "YouTube Short: They Filled a Cart and Left. Your Store Sent Nothing.",
+    "uploadDate": "2026-12-20T07:00:10-08:00",
+    "description": "Three messages go out: the first an hour after she leaves, a question on day two, and a final call on day three."
+  },
+  {
     "t": "p",
     "text": "Three messages go out: the first an hour after she leaves, a question on day two, and a final call on day three."
   },
