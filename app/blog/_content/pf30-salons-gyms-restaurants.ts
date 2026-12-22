@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The call you could not pick up"
   },
   {
+    "t": "video",
+    "id": "hmipqe44lKo",
+    "title": "That Missed Call at Your Salon Was a Booking",
+    "caption": "YouTube Short: That Missed Call at Your Salon Was a Booking.",
+    "uploadDate": "2026-12-21T10:00:16-08:00",
+    "description": "In the video the caller gets one text inside a minute, then two quick questions (the service, the day) and two open times from the real calendar."
+  },
+  {
     "t": "p",
     "text": "In the video the caller gets one text inside a minute, then two quick questions (the service, the day) and two open times from the real calendar."
   },

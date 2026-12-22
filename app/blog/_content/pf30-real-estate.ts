@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The weekend form"
   },
   {
+    "t": "video",
+    "id": "o9yHqHKJoLM",
+    "title": "A Buyer Filled Your Form Saturday Night. You Called Monday.",
+    "caption": "YouTube Short: A Buyer Filled Your Form Saturday Night. You Called Monday..",
+    "uploadDate": "2026-12-21T07:00:27-08:00",
+    "description": "In the video the buyer gets a hello a minute after the form, taps through three short questions on area, budget and timing, and has a viewing booked from the real calendar before Sunday."
+  },
+  {
     "t": "p",
     "text": "In the video the buyer gets a hello a minute after the form, taps through three short questions on area, budget and timing, and has a viewing booked from the real calendar before Sunday."
   },

@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The call you could not take"
   },
   {
+    "t": "video",
+    "id": "ziPjxVCTE28",
+    "title": "Your Phone Rang 3 Times on the Job. 2 Hired Someone Else.",
+    "caption": "YouTube Short: Your Phone Rang 3 Times on the Job. 2 Hired Someone Else..",
+    "uploadDate": "2026-12-21T04:00:25-08:00",
+    "description": "On screen, a single text leaves the business number inside a minute of the missed call. It asks the problem and the address, a photo is optional, and two open slots from the real schedule follow."
+  },
+  {
     "t": "p",
     "text": "On screen, a single text leaves the business number inside a minute of the missed call. It asks the problem and the address, a photo is optional, and two open slots from the real schedule follow."
   },
