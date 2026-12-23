@@ -47,9 +47,10 @@ const AI_BOTS = [
 
 // Served by a route handler (not app/robots.ts) because Next's metadata
 // robots type cannot emit the Content-Signal directive (contentsignals.org).
-// Output is the same text Next generated before, plus that one line in the
-// wildcard group. 2026-12-24.
-const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
+// Output is the same text Next generated before, plus that one line in every
+// group (a named crawler reads only its own group, RFC 9309). ai-train is left
+// unstated on purpose: that is an owner decision. 2026-12-24.
+const CONTENT_SIGNAL = "search=yes, ai-input=yes";
 const SITEMAP = "https://www.waseemnasir.com/sitemap.xml";
 
 function group(userAgent: string, extra: string[] = []): string {
@@ -66,7 +67,7 @@ export const dynamic = "force-static";
 
 export function GET(): Response {
   const body =
-    [group("*", [`Content-Signal: ${CONTENT_SIGNAL}`]), ...AI_BOTS.map((ua) => group(ua))].join("\n") +
+    ["*", ...AI_BOTS].map((ua) => group(ua, [`Content-Signal: ${CONTENT_SIGNAL}`])).join("\n") +
     `\nSitemap: ${SITEMAP}\n`;
   return new Response(body, {
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
