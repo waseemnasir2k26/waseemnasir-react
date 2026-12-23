@@ -17,7 +17,7 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
-Sitemap and robots are generated in `app/sitemap.ts` and `app/robots.ts`. Python image-curation helpers live in `scripts/`.
+Sitemap and robots are generated in `app/sitemap.ts` and `app/robots.txt/route.ts`. Python image-curation helpers live in `scripts/`.
 
 Live: https://www.waseemnasir.com
 
