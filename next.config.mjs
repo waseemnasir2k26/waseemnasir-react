@@ -30,6 +30,8 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
   { key: "Content-Security-Policy", value: csp },
+  // Points agents at llms.txt (RFC 8288). 2026-12-24
+  { key: "Link", value: '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"' },
 ];
 
 /** @type {import('next').NextConfig} */

@@ -169,6 +169,33 @@ const websiteLd = {
   publisher: { "@id": `${SITE}/#person` },
 };
 
+// Organization entity for SkynetLabs, the company this site's Person runs.
+// Same @id as the node on skynetjoe.com so agents merge the two. Facts mirror
+// ~/skynet-web/org-node.json (founding year ruled 2018 on 2026-11-11).
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://skynetjoe.com/#organization",
+  name: "SkynetLabs",
+  url: "https://skynetjoe.com/",
+  logo: "https://skynetjoe.com/icon-512.png",
+  foundingDate: "2018",
+  founder: { "@id": `${SITE}/#person` },
+  telephone: "+6281316077185",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Canggu",
+    addressRegion: "Bali",
+    addressCountry: "ID",
+  },
+  sameAs: [
+    "https://skynetlabs.si/",
+    "https://skynetlabsai.com/",
+    "https://www.fiverr.com/skynetjoellc",
+    "https://www.designrush.com/agency/profile/skynetlabs",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -201,6 +228,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
         />
         <SxoBeacon />
         {/* Newsletter popup — one per browser, sign-ups go to HQ via /api/subscribe (2026-10-07). */}

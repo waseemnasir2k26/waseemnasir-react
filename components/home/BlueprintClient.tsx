@@ -2448,6 +2448,19 @@ function SiteFooter({ reduce }: { reduce: boolean }) {
           </Mono>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <a
+              href="/book"
+              style={{
+                fontFamily: "var(--font-mono, ui-monospace), monospace",
+                fontSize: 11,
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+                color: C.mute,
+                textDecoration: "none",
+              }}
+            >
+              Contact
+            </a>
+            <a
               href="/privacy"
               style={{
                 fontFamily: "var(--font-mono, ui-monospace), monospace",

@@ -1,4 +1,3 @@
-import type { MetadataRoute } from "next";
 
 // /v/* and /variants are gone (308 -> /), so they no longer need a Disallow.
 // /brand stays out of the index.
@@ -46,16 +45,30 @@ const AI_BOTS = [
   "YouBot",
 ];
 
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      { userAgent: "*", allow: ALLOW, disallow: DISALLOW },
-      ...AI_BOTS.map((userAgent) => ({
-        userAgent,
-        allow: ALLOW,
-        disallow: DISALLOW,
-      })),
-    ],
-    sitemap: "https://www.waseemnasir.com/sitemap.xml",
-  };
+// Served by a route handler (not app/robots.ts) because Next's metadata
+// robots type cannot emit the Content-Signal directive (contentsignals.org).
+// Output is the same text Next generated before, plus that one line in the
+// wildcard group. 2026-12-24.
+const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
+const SITEMAP = "https://www.waseemnasir.com/sitemap.xml";
+
+function group(userAgent: string, extra: string[] = []): string {
+  return [
+    `User-Agent: ${userAgent}`,
+    ...extra,
+    ...ALLOW.map((p) => `Allow: ${p}`),
+    ...DISALLOW.map((p) => `Disallow: ${p}`),
+    "",
+  ].join("\n");
+}
+
+export const dynamic = "force-static";
+
+export function GET(): Response {
+  const body =
+    [group("*", [`Content-Signal: ${CONTENT_SIGNAL}`]), ...AI_BOTS.map((ua) => group(ua))].join("\n") +
+    `\nSitemap: ${SITEMAP}\n`;
+  return new Response(body, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
+  });
 }
