@@ -67,6 +67,14 @@ export const body: Block[] = [
     "text": "No-shows"
   },
   {
+    "t": "video",
+    "id": "IRklQu-RnZE",
+    "title": "Four Empty Chairs a Week Cost One Salary",
+    "caption": "YouTube Short: Four Empty Chairs a Week Cost One Salary.",
+    "uploadDate": "2026-12-23T07:00:28-08:00",
+    "description": "The video shows a patient who taps \"I need to move it\" on Tuesday morning, and a patient from the waiting list taking the Thursday slot by Tuesday evening."
+  },
+  {
     "t": "p",
     "text": "The video shows a patient who taps \"I need to move it\" on Tuesday morning, and a patient from the waiting list taking the Thursday slot by Tuesday evening."
   },

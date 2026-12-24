@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The quote that arrived a day late"
   },
   {
+    "t": "video",
+    "id": "AWRQfdSl5D4",
+    "title": "Quote Request at 2 PM. Answered Next Morning. Cargo Gone.",
+    "caption": "YouTube Short: Quote Request at 2 PM. Answered Next Morning. Cargo Gone..",
+    "uploadDate": "2026-12-22T04:00:38-08:00",
+    "description": "In the video an assistant reads every request for origin, destination, weight, size and date, asks the customer only for whatever is missing, drafts the quote from your own rate sheet and sends it to your phone for approval."
+  },
+  {
     "t": "p",
     "text": "In the video an assistant reads every request for origin, destination, weight, size and date, asks the customer only for whatever is missing, drafts the quote from your own rate sheet and sends it to your phone for approval."
   },

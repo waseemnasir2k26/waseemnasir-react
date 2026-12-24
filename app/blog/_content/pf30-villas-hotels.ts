@@ -15,6 +15,14 @@ export const body: Block[] = [
     "text": "The midnight enquiry"
   },
   {
+    "t": "video",
+    "id": "yI07m5-FnlE",
+    "title": "A Guest Asked About the 24th at Midnight. No Reply.",
+    "caption": "YouTube Short: A Guest Asked About the 24th at Midnight. No Reply..",
+    "uploadDate": "2026-12-22T07:00:20-08:00",
+    "description": "In the video the assistant looks up the real calendar within seconds, replies with the full price in that chat, holds the date for twelve hours, and sends the manager one summary at 7 am for a yes."
+  },
+  {
     "t": "p",
     "text": "In the video the assistant looks up the real calendar within seconds, replies with the full price in that chat, holds the date for twelve hours, and sends the manager one summary at 7 am for a yes."
   },
